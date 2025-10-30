@@ -164,3 +164,16 @@
   background-size: 200% 200%;
   animation: rotate-gradient 15s ease infinite;
 }
+/* Prevent any horizontal scroll */
+html, body, #__next, [data-scroll-container] {
+  overflow-x: hidden !important;
+}
+
+/* Optional: hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}

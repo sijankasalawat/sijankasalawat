@@ -17,3 +17,31 @@ html {
   background-color: rgba(139, 92, 246, 0.3);
   color: inherit;
 }
+@font-face {
+  font-family: 'LoraItalic';
+  src: url('./assets/fonts/Lora-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900; /* variable weight range */
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MerriweatherVar';
+  src: url('./assets/fonts/Merriweather-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+  font-weight: 100 900; /* variable range */
+  font-stretch: 75% 125%; /* for wdth axis */
+  font-style: normal;
+  font-display: swap;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+body {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Hide scrollbar for IE and Edge */
+body {
+  -ms-overflow-style: none; /* IE and Edge */
+}

@@ -105,6 +105,10 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+      
+      'lora-italic': ['LoraItalic', 'serif'],
+      merriweather: ['MerriweatherVar', 'serif'],
+  
       },
     },
   },

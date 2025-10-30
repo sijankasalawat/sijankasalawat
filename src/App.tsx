@@ -10,6 +10,7 @@ import { useThemeStore } from "./store/themeStore";
 import { useEffect } from "react";
 import { Experience } from "./components/Experience";
 import { FAQSection } from "./components/ui/FAQSection";
+import PosterSection from "./components/PosterSection";
 
 function App() {
   const { isDark } = useThemeStore();
