@@ -108,6 +108,8 @@ export default {
       
       'lora-italic': ['LoraItalic', 'serif'],
       merriweather: ['MerriweatherVar', 'serif'],
+              brawler: ['"Brawler"', 'serif'],
+
   
       },
     },

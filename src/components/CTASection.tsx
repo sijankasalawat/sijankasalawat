@@ -23,20 +23,20 @@ export const CTASection: React.FC = () => {
     {
       icon: <Mail className="w-6 h-6" />,
       label: 'Email',
-      value: 'hello@portfolio.com',
+      value: 'sijankasalawat333@gmail.com',
       href: 'mailto:hello@portfolio.com',
     },
     {
       icon: <Phone className="w-6 h-6" />,
       label: 'Phone',
-      value: '+1 (555) 123-4567',
+      value: '+977 9840208294',
       href: 'tel:+15551234567',
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       label: 'Location',
-      value: 'San Francisco, CA',
-      href: '#',
+      value: 'kathmandu, Nepal',
+      href: 'https://www.google.com/maps/place/khauma+bhaktapur/data=!4m2!3m1!1s0x39eb1aa55fd2e3b1:0x9bbf0ab9a9b11e03?sa=X&ved=1t:242&ictx=111',
     },
   ];
 
@@ -78,7 +78,7 @@ export const CTASection: React.FC = () => {
           transition={{ duration: 0.8 }}
         >
           <motion.h2
-            className="text-5xl md:text-6xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl font-medium font-brawler text-white mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
