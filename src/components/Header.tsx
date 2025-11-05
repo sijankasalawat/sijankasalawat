@@ -18,11 +18,11 @@ export const Header: React.FC = () => {
   const ctaText = 'Hire Me';
   const ctaHref = '#contact';
   const socials = [
-    { href: "https://linkedin.com/in/yourprofile", icon: <Linkedin size={22} /> },
-    { href: "https://facebook.com/yourprofile", icon: <Facebook size={22} /> },
-    { href: "https://instagram.com/yourprofile", icon: <Instagram size={22} /> },
-    { href: "https://github.com/yourprofile", icon: <Github size={22} /> },
-    { href: "https://x.com/yourprofile", icon: <Twitter size={22} /> },
+    { href: "https://www.linkedin.com/in/sijan-kasalawat-617817221/", icon: <Linkedin size={22} /> },
+    { href: "https://www.facebook.com/sijan.kasalawat.56", icon: <Facebook size={22} /> },
+    { href: "https://www.instagram.com/czan_k/", icon: <Instagram size={22} /> },
+    { href: "https://github.com/sijankasalawat", icon: <Github size={22} /> },
+    { href: "https://x.com/kasalawat_sijan", icon: <Twitter size={22} /> },
   ];
   const { isDark, toggleTheme } = useThemeStore();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -164,7 +164,7 @@ export const Header: React.FC = () => {
 
         {/* Mobile Menu Button */}
         <motion.button
-          className={`md:hidden flex justify-end p-2 rounded-xl ${isDark ? 'hover:bg-zinc-800/50' : 'hover:bg-white/50'} backdrop-blur-sm active:scale-95 transition-all duration-200 cursor-pointer`}
+          className={`md:hidden flex justify-end p-2 rounded-xl  ${isDark ? 'hover:bg-zinc-800/50' : 'hover:bg-white/50'} backdrop-blur-sm active:scale-95 transition-all duration-200 cursor-pointer`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
           whileHover={{ boxShadow: isDark ? '0 4px 12px rgba(255,255,255,0.1)' : '0 4px 12px rgba(0,0,0,0.1)' }}

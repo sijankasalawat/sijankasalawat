@@ -9,10 +9,10 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   
   const socialLinks = [
-    { name: 'GitHub', href: 'https://github.com', icon: <Github className="w-5 h-5" /> },
-    { name: 'Twitter', href: 'https://twitter.com', icon: <Twitter className="w-5 h-5" /> },
-    { name: 'LinkedIn', href: 'https://linkedin.com', icon: <Linkedin className="w-5 h-5" /> },
-    { name: 'Email', href: 'mailto:hello@company.com', icon: <Mail className="w-5 h-5" /> },
+    { name: 'GitHub', href: 'https://github.com/sijankasalawat', icon: <Github className="w-5 h-5" /> },
+    { name: 'Twitter', href: 'https://x.com/kasalawat_sijan', icon: <Twitter className="w-5 h-5" /> },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/sijan-kasalawat-617817221/', icon: <Linkedin className="w-5 h-5" /> },
+    { name: 'Email', href: 'mailto:sijankasalawat333@gmailcom', icon: <Mail className="w-5 h-5" /> },
   ];
 
   return (
@@ -24,8 +24,8 @@ export const Footer: React.FC = () => {
             <div className={`text-md ${isDark ? 'text-zinc-400' : 'text-zinc-300'}`}>
               © {currentYear} {companyName}. All rights reserved.
             </div>
-            <div className={`text-md underline ${isDark ? 'text-zinc-400' : 'text-zinc-300'}`}>
-              Download Resume
+            <div  className={`text-md underline ${isDark ? 'text-zinc-400' : 'text-zinc-300'}`}>
+              Download My CV
             </div>
           </div>
 
