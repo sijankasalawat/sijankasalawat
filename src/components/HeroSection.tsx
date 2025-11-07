@@ -10,6 +10,7 @@ import logo2 from "../assets/logo/kritikaLogo.png";
 import logo3 from "../assets/logo/logo-B3OHmgN8.png"
 import logo4 from "../assets/logo/logo-DOGMzhnq.png"
 import logo5 from "../assets/logo/logo.82ca0296d7dca4f0dbd1.png"
+import Advatage from './Advatage';
 
 export const HeroSection: React.FC = () => {
   const { isDark } = useThemeStore();
@@ -328,7 +329,7 @@ Design for users, develop for impact! I’m Sijan Kasalawat, a Full-stack Develo
   ))}
 </div>
 <hr className='border'/>
-
+<Advatage/>
       </div>
 
      

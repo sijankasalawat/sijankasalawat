@@ -93,7 +93,14 @@ export default {
         "rotate-slow": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
-        }
+        },
+        'bounce-once': {
+          '0%': { transform: 'scale(1) translateY(0)' },
+          '25%': { transform: 'scale(1.1) translateY(-12%)' },
+          '50%': { transform: 'scale(1.1) translateY(0)' },
+          '75%': { transform: 'scale(1.1) translateY(-6%)' },
+          '100%': { transform: 'scale(1.1) translateY(0)' },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -101,7 +108,9 @@ export default {
         "float": "float 6s ease-in-out infinite",
         "pulse-gentle": "pulse-gentle 3s ease-in-out infinite",
         "slide-up": "slide-up 0.6s ease-out",
-        "rotate-slow": "rotate-slow 12s linear infinite"
+        "rotate-slow": "rotate-slow 12s linear infinite",
+                'bounce-once': 'bounce-once 0.7s ease-in-out',
+
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
