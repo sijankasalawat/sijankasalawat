@@ -1,6 +1,5 @@
-import React from 'react'
-import { motion } from 'framer-motion';
 
+import { useThemeStore } from '../store/themeStore';
 import next from "../assets/images/advantage/devicon_nextjs.png"
 import tableaue from "../assets/images/advantage/logos_tableau-icon.png"
 import react from "../assets/images/advantage/material-icon-theme_react (1).png"
@@ -49,6 +48,7 @@ const data = [
 
 const Advatage = () => {
 
+     const { isDark } = useThemeStore();
    
 
   return (
@@ -61,7 +61,7 @@ const Advatage = () => {
     {data.map((item) => (
       <div
         key={item.id}
-        className="flex flex-col items-center gap-4 bg-slate-300 p-10 rounded-full"
+        className={`flex flex-col items-center gap-4  ${isDark ? 'bg-zinc-800/20' : ' bg-slate-300/30'}  p-10 rounded-full`}
       >
         <img
           src={item.image}
