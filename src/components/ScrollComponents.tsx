@@ -55,7 +55,7 @@ export const FloatingActionButton: React.FC = () => {
       {isVisible && (
         <motion.button
           onClick={scrollToTop}
-          className={`fixed bottom-8 right-8 w-14 h-14 text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-200 cursor-pointer flex items-center justify-center z-40 ${
+          className={`fixed bottom-5 right-5 sm:bottom-8 sm:right-8 w-12 h-12 sm:w-14 sm:h-14 text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-200 cursor-pointer flex items-center justify-center z-40 ${
             isDark 
               ? 'bg-blue-600 hover:bg-blue-700'
               : 'bg-zinc-900 hover:bg-zinc-800'
@@ -77,8 +77,19 @@ export const CustomCursor: React.FC = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isPointer, setIsPointer] = useState(false);
   const [trailPositions, setTrailPositions] = useState<Array<{ x: number; y: number; id: number }>>([]);
+  const [hasMouse, setHasMouse] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
+  );
 
   useEffect(() => {
+    const mq = window.matchMedia('(pointer: fine)');
+    const onChange = () => setHasMouse(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!hasMouse) return;
     let animationFrame: number;
     let lastTime = Date.now();
     const trailLength = 8;
@@ -120,7 +131,10 @@ export const CustomCursor: React.FC = () => {
       document.removeEventListener('mouseleave', handleMouseLeave);
       if (animationFrame) cancelAnimationFrame(animationFrame);
     };
-  }, []);
+  }, [hasMouse]);
+
+  // Touch devices have no mouse, so skip the custom cursor entirely
+  if (!hasMouse) return null;
 
   return (
     <>

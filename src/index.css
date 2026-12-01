@@ -164,9 +164,10 @@
   background-size: 200% 200%;
   animation: rotate-gradient 15s ease infinite;
 }
-/* Prevent any horizontal scroll */
+/* Prevent any horizontal scroll. `clip` (not `hidden`) so body doesn't become
+   a scroll container — `hidden` breaks position: sticky (photo collage). */
 html, body, #__next, [data-scroll-container] {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
 }
 
 /* Optional: hide scrollbar but keep functionality */

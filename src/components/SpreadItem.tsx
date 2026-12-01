@@ -111,7 +111,7 @@ export const SpreadPoster: React.FC<SpreadPosterProps> = ({
       <img
         src={src}
         alt={`Photo ${index + 1}`}
-        className="w-48 h-auto object-cover rounded-lg shadow-md"
+        className="w-32 sm:w-40 lg:w-48 h-auto object-cover rounded-lg shadow-md"
         draggable={false}
       />
 

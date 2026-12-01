@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Linkedin, Twitter, Github } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Linkedin, Twitter, Github, Loader2 } from 'lucide-react';
+import { sendContactMessage, mailtoFor } from '../lib/sendMessage';
 import { useThemeStore } from '../store/themeStore';
 
 export const CTASection: React.FC = () => {
@@ -13,10 +14,20 @@ export const CTASection: React.FC = () => {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [fallbackHref, setFallbackHref] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    setStatus('submitting');
+    const result = await sendContactMessage(formData);
+    if (result.ok) {
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+    } else {
+      setStatus('error');
+      setFallbackHref(mailtoFor(formData));
+    }
   };
 
   const contactInfo = [
@@ -24,33 +35,33 @@ export const CTASection: React.FC = () => {
       icon: <Mail className="w-6 h-6" />,
       label: 'Email',
       value: 'sijankasalawat333@gmail.com',
-      href: 'mailto:hello@portfolio.com',
+      href: 'mailto:sijankasalawat333@gmail.com',
     },
     {
       icon: <Phone className="w-6 h-6" />,
       label: 'Phone',
       value: '+977 9840208294',
-      href: 'tel:+15551234567',
+      href: 'tel:+9779840208294',
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       label: 'Location',
-      value: 'kathmandu, Nepal',
+      value: 'Bhaktapur, Nepal',
       href: 'https://www.google.com/maps/place/khauma+bhaktapur/data=!4m2!3m1!1s0x39eb1aa55fd2e3b1:0x9bbf0ab9a9b11e03?sa=X&ved=1t:242&ictx=111',
     },
   ];
 
   const socialLinks = [
-    { icon: <Linkedin className="w-5 h-5" />, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: <Twitter className="w-5 h-5" />, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: <Github className="w-5 h-5" />, href: 'https://github.com', label: 'GitHub' },
+    { icon: <Linkedin className="w-5 h-5" />, href: 'https://www.linkedin.com/in/sijan-kasalawat-617817221/', label: 'LinkedIn' },
+    { icon: <Twitter className="w-5 h-5" />, href: 'https://x.com/kasalawat_sijan', label: 'Twitter' },
+    { icon: <Github className="w-5 h-5" />, href: 'https://github.com/sijankasalawat', label: 'GitHub' },
   ];
 
   return (
     <section
       id="contact"
       ref={containerRef}
-      className={`py-24 px-6 relative overflow-hidden ${
+      className={`py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden ${
         isDark 
           ? 'bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950'
           : 'bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900'
@@ -58,7 +69,7 @@ export const CTASection: React.FC = () => {
     >
       {/* Decorative Elements */}
       <motion.div
-        className="absolute top-0 right-0 w-96 h-96 bg-zinc-700 rounded-full blur-3xl opacity-20"
+        className="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 pointer-events-none bg-zinc-700 rounded-full blur-3xl opacity-20"
         animate={{ 
           scale: [1, 1.2, 1],
           opacity: [0.1, 0.2, 0.1]
@@ -72,13 +83,13 @@ export const CTASection: React.FC = () => {
 
       <div className="container mx-auto max-w-6xl relative z-10">
         <motion.div
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-20"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <motion.h2
-            className="text-5xl md:text-6xl font-medium font-brawler text-white mb-6"
+            className="text-4xl md:text-6xl font-medium font-brawler text-white mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -87,7 +98,7 @@ export const CTASection: React.FC = () => {
           </motion.h2>
 
           <motion.p
-            className="text-xl text-zinc-300 max-w-2xl mx-auto"
+            className="text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -96,17 +107,17 @@ export const CTASection: React.FC = () => {
           </motion.p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           {/* Contact Form */}
           <motion.div
-            className={`rounded-3xl p-8 md:p-10 shadow-2xl ${
+            className={`min-w-0 rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl ${
               isDark ? 'bg-zinc-900 border border-zinc-800' : 'bg-white'
             }`}
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <h3 className={`text-3xl font-bold mb-8 ${isDark ? 'text-white' : 'text-zinc-900'}`}>Send a Message</h3>
+            <h3 className={`text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 ${isDark ? 'text-white' : 'text-zinc-900'}`}>Send a Message</h3>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
@@ -171,16 +182,35 @@ export const CTASection: React.FC = () => {
                     : 'bg-zinc-900 hover:bg-zinc-800'
                 }`}
                 whileHover={{ y: -2 }}
+                disabled={status === 'submitting'}
               >
-                <span>Send Message</span>
-                <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" aria-hidden />
+                    <span>Sending…</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
               </motion.button>
+              <p aria-live="polite" className={`text-sm ${status === 'error' ? 'text-red-500' : 'text-emerald-600'}`}>
+                {status === 'success' && "Thanks — your message has been sent. I'll get back to you soon."}
+                {status === 'error' && (
+                  <>
+                    Sorry, your message couldn't be sent right now. Your text is kept —{' '}
+                    <a href={fallbackHref} className="font-semibold underline underline-offset-2">send it with your email app</a>.
+                  </>
+                )}
+              </p>
             </form>
           </motion.div>
 
           {/* Contact Information */}
           <motion.div
-            className="space-y-8"
+            className="space-y-8 min-w-0"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -190,7 +220,7 @@ export const CTASection: React.FC = () => {
                 <motion.a
                   key={item.label}
                   href={item.href}
-                  className={`group flex items-center gap-6 p-6 backdrop-blur-sm rounded-2xl border hover:scale-105 transition-all duration-300 cursor-pointer ${
+                  className={`group flex items-center gap-4 sm:gap-6 p-4 sm:p-6 backdrop-blur-sm rounded-2xl border hover:scale-105 transition-all duration-300 cursor-pointer ${
                     isDark 
                       ? 'bg-zinc-900/50 border-zinc-800 hover:bg-zinc-800/50 hover:border-zinc-700'
                       : 'bg-zinc-800/50 border-zinc-700 hover:bg-zinc-700/50 hover:border-zinc-600'
@@ -200,16 +230,16 @@ export const CTASection: React.FC = () => {
                   transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
                   whileHover={{ x: 5 }}
                 >
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all shadow-lg ${
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all shadow-lg ${
                     isDark 
                       ? 'bg-blue-600 text-white'
                       : 'bg-white text-zinc-900'
                   }`}>
                     {item.icon}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-medium text-zinc-400">{item.label}</div>
-                    <div className="text-lg text-white font-semibold group-hover:text-zinc-100 transition-colors">
+                    <div className="text-sm sm:text-lg text-white font-semibold [overflow-wrap:anywhere] group-hover:text-zinc-100 transition-colors">
                       {item.value}
                     </div>
                   </div>

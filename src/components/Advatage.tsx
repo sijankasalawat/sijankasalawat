@@ -29,7 +29,7 @@ const data = [
         id: 4,
         image: taildwind,
         title: "90%",
-        name: "Taildwind CSS"
+        name: "Tailwind CSS"
     },
     {
         id: 5,
@@ -57,22 +57,20 @@ const Advatage = () => {
     My Advantage
   </h2>
 
-  <div className="mt-10 flex flex-wrap justify-center gap-10">
+  <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-10 justify-items-center lg:flex lg:flex-wrap lg:justify-center">
     {data.map((item) => (
-      <div className='flex flex-col'>
-   
+      <div key={item.id} className='flex flex-col items-center'>
       <div
-        key={item.id}
-        className={`flex flex-col items-center gap-4  ${isDark ? 'bg-zinc-800/20' : ' bg-slate-300/30'}  p-10 rounded-full`}
+        className={`flex flex-col items-center gap-2 sm:gap-4 ${isDark ? 'bg-zinc-800/20' : ' bg-slate-300/30'} p-6 sm:p-8 lg:p-10 rounded-full`}
       >
         <img
           src={item.image}
-          alt={item.title}
-          className="w-[100px] h-[100px] filter grayscale hover:grayscale-0 transition-all duration-500 ease-in-out  hover:scale-110 hover:animate-bounce-once"
+          alt={item.name}
+          className="w-14 h-14 sm:w-20 sm:h-20 lg:w-[100px] lg:h-[100px] object-contain filter grayscale hover:grayscale-0 transition-all duration-500 ease-in-out hover:scale-110 hover:animate-bounce-once"
         />
-        <h3 className="text-3xl md:text-4xl font-brawler pt-5">{item.title}</h3>
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-brawler pt-2 sm:pt-5">{item.title}</h3>
       </div>
-      <div className='pt-5 text-xl'>{item.name}
+      <div className='pt-3 sm:pt-5 text-base sm:text-xl'>{item.name}
       </div>
       </div>
     ))}
