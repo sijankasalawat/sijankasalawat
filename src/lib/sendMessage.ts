@@ -19,9 +19,7 @@ export type SendResult = {
 /** Pre-filled mailto: link so a visitor can still send the message from their own email app. */
 export function mailtoFor(msg: ContactMessage) {
   const subject = `Portfolio: ${(msg.subject || 'New message').trim()}`;
-  const body = `${msg.message.trim()}
-
-— ${msg.name.trim()} (${msg.email.trim()})`;
+  const body = `${msg.message.trim()}\n\n— ${msg.name.trim()} (${msg.email.trim()})`;
   return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
